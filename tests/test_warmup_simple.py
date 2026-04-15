@@ -68,16 +68,16 @@ async def test_basic_chat():
     print("Sending: 'Say Hello in exactly those words'")
     response = await agent.run("Say 'Hello, World!' in exactly those words.")
     
-    print(f"Response: {response.final_output}")
+    print(f"Response: {response.text}")
     assert response is not None
-    assert response.final_output is not None
+    assert response.text is not None
     
-    text = str(response.final_output).lower()
+    text = str(response.text).lower()
     if "hello" in text and "world" in text:
         print("✓ PASSED: Basic chat works!")
         return True
     else:
-        print(f"✗ FAILED: Expected 'Hello, World!' in response, got: {response.final_output}")
+        print(f"✗ FAILED: Expected 'Hello, World!' in response, got: {response.text}")
         return False
 
 
@@ -138,16 +138,16 @@ async def test_tool_with_agent():
     print("Sending: 'What is 5 + 3? Use the add tool.'")
     response = await agent.run("What is 5 + 3? Use the add tool.")
     
-    print(f"Response: {response.final_output}")
+    print(f"Response: {response.text}")
     assert response is not None
-    assert response.final_output is not None
+    assert response.text is not None
     
-    text = str(response.final_output).lower()
+    text = str(response.text).lower()
     if "8" in text or "add" in text:
         print("✓ PASSED: Tool with agent works!")
         return True
     else:
-        print(f"✗ FAILED: Expected result to mention 8 or add, got: {response.final_output}")
+        print(f"✗ FAILED: Expected result to mention 8 or add, got: {response.text}")
         return False
 
 
@@ -179,12 +179,12 @@ async def test_streaming():
     )
     
     chunks = []
-    async for chunk in response_stream.stream:
+    async for chunk in response_stream:
         chunks.append(chunk)
-        print(f"  Chunk: {chunk.update}", end="\r")
+        print(f"  Chunk: {chunk.text}", end="\r")
     
     print()  # New line after streaming
-    full_text = "".join(str(chunk.update) for chunk in chunks if chunk.update)
+    full_text = "".join(str(chunk.text) for chunk in chunks if chunk.text)
     print(f"Full text: {full_text}")
     
     if "hello" in full_text.lower() and "streaming" in full_text.lower():

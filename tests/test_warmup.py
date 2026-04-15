@@ -93,8 +93,8 @@ async def test_non_streaming_basic(minimax_client):
     response = await agent.run("Say 'Hello, World!' in exactly those words.")
     
     assert response is not None
-    assert response.final_output is not None
-    text = str(response.final_output).lower()
+    assert response.text is not None
+    text = str(response.text).lower()
     assert "hello" in text and "world" in text
 
 
@@ -106,8 +106,8 @@ async def test_non_streaming_with_tool_call(agent_with_tool):
     )
     
     assert response is not None
-    assert response.final_output is not None
-    text = str(response.final_output).lower()
+    assert response.text is not None
+    text = str(response.text).lower()
     # The model should have called the tool and returned the result
     assert "8" in text or "add" in text
 
@@ -131,11 +131,11 @@ async def test_streaming_basic(minimax_client):
     
     # Collect streaming chunks
     chunks = []
-    async for chunk in response_stream.stream:
+    async for chunk in response_stream:
         chunks.append(chunk)
     
     assert len(chunks) > 0
-    full_text = "".join(str(chunk.update) for chunk in chunks if chunk.update)
+    full_text = "".join(str(chunk.text) for chunk in chunks if chunk.text)
     assert "hello" in full_text.lower() and "streaming" in full_text.lower()
 
 
@@ -151,8 +151,8 @@ async def test_tool_returns_correct_value(agent_with_tool):
     )
     
     assert response is not None
-    assert response.final_output is not None
-    text = str(response.final_output)
+    assert response.text is not None
+    text = str(response.text)
     # Should contain 30 or mention the add operation
     assert "30" in text or "add" in text.lower()
 
