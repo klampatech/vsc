@@ -339,7 +339,7 @@ async def test_sequential_pipeline_with_git(
 - Returns "Hello, {name}!" 
 - Include basic error handling for empty names"""
 
-    result = await workflow.run(message=initial_message)
+    result = await workflow.run(messages=[Message(role="user", contents=[initial_message])])
     
     # Verify SPEC.md was created
     spec_path = test_workspace / "SPEC.md"
@@ -408,7 +408,7 @@ Use the git tools to perform these operations.""",
     )
     
     # Run the agent
-    response = await git_agent.run("Create a branch, write a file, and commit it.")
+    response = await git_agent.run(messages=[Message(role="user", contents=["Create a branch, write a file, and commit it."])])
     
     # Verify the branch was created
     import subprocess
@@ -492,9 +492,7 @@ Use read_file to read SPEC.md and write_file to create code.py.""",
     workflow = SequentialBuilder(participants=[agent_a, agent_b]).build()
     
     # Run the workflow
-    result = await workflow.run(
-        message="Start the workflow. Agent A should write SPEC.md, then Agent B should read it and create code.py.",
-    )
+    result = await workflow.run(message="Start the workflow. Agent A should write SPEC.md, then Agent B should read it and create code.py.")
     
     # Verify SPEC.md exists
     spec_path = test_workspace / "SPEC.md"

@@ -295,7 +295,7 @@ async def test_sequential_builder_with_request_info(
 The function should be called greet(name: str) -> str and return "Hello, {name}!\"."
     Write this to SPEC.md."""
     
-    result = await workflow.run(message=message)
+    result = await workflow.run(messages=[Message(role="user", contents=[message])])
     
     spec_path = test_workspace / "SPEC.md"
     assert spec_path.exists(), f"SPEC.md not found at {spec_path}"
@@ -351,10 +351,7 @@ async def test_sequential_builder_checkpointing(
     message = """Create a SPEC.md for a simple calculator function.
 It should have add(a: int, b: int) -> int and subtract(a: int, b: int) -> int functions."""
     
-    result = await workflow.run(
-        message=message,
-        checkpoint_storage=checkpoint_storage,
-    )
+    result = await workflow.run(message=message, checkpoint_storage=checkpoint_storage)
     
     spec_path = test_workspace / "SPEC.md"
     assert spec_path.exists(), f"SPEC.md not found at {spec_path}"
@@ -516,10 +513,7 @@ async def test_sequential_builder_three_agents(
     message = """Create a SPEC.md for a greet function that returns "Hello, {name}!\".
 Then implement it in greet.py. The reviewer should verify the implementation."""
     
-    result = await workflow.run(
-        message=message,
-        checkpoint_storage=checkpoint_storage,
-    )
+    result = await workflow.run(message=message, checkpoint_storage=checkpoint_storage)
     
     # Verify SPEC.md was created by architect
     spec_path = test_workspace / "SPEC.md"

@@ -313,9 +313,10 @@ async def test_mvp_demo_architect_writes_spec(
     
     print(f"\nFeature Request:\n{feature_request}\n")
     
-    result = await architect.run(message=feature_request)
+    from agent_framework import Message
+    result = await architect.run(messages=[Message(role="user", contents=[feature_request])])
     
-    print(f"Architect response:\n{result.text[:500]}...")
+    print(f"Architect response:\n{str(result)[:500]}...")
     
     # Verify SPEC.md was created
     spec_path = test_workspace / "SPEC.md"
@@ -389,9 +390,10 @@ Use git to create a branch called feature/greet and commit your changes."""
     
     print(f"\nCoder Request: Read SPEC.md and implement greet function\n")
     
-    result = await coder.run(message=coder_request)
+    from agent_framework import Message
+    result = await coder.run(messages=[Message(role="user", contents=[coder_request])])
     
-    print(f"Coder response:\n{result.text[:500]}...")
+    print(f"Coder response:\n{str(result)[:500]}...")
     
     # Verify code file was created
     src_dir = test_workspace / "src"
@@ -469,10 +471,11 @@ Write tests for all functions."""
     
     print(f"\nFeature Request:\n{feature_request}\n")
     
+    from agent_framework import Message
     result = await workflow.run(message=feature_request)
     
     print(f"Workflow completed!")
-    print(f"Final output (first 500 chars):\n{result.text[:500]}...")
+    print(f"Final output (first 500 chars):\n{str(result)[:500]}...")
     
     # Verify SPEC.md was created
     spec_path = test_workspace / "SPEC.md"
